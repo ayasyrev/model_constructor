@@ -650,7 +650,7 @@ mc.stem_sizes = [3,32,64,64]
 
 Now lets change activation function to Mish.
 Here is link to [forum discussion](https://forums.fast.ai/t/meet-mish-new-activation-function-possible-successor-to-relu)    
-We'v got Mish is in model_constructor.activations, but from pytorch 1.9 take it from torch:
+Import `Mish` directly from PyTorch.
 
 
 ```python
