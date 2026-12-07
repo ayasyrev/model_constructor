@@ -1,16 +1,14 @@
 repos:
 - repo: https://github.com/ayasyrev/nbmetaclean
-  rev: 0.0.8
+  rev: 0.1.4
   hooks:
-  -   id: nbclean
-      name: nbclean
-      entry: nbclean
-    
+    - id: nbclean
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.6.0
+  rev: v6.0.0
   hooks:
     - id: check-added-large-files
+      exclude: ^uv\.lock$
     - id: check-ast
     - id: check-builtin-literals
     - id: check-case-conflict
@@ -28,25 +26,22 @@ repos:
     - id: fix-byte-order-marker
     - id: check-json
     - id: check-yaml
-      args: [ --unsafe ]
+      args: [--unsafe]
     - id: debug-statements
     - id: end-of-file-fixer
-    # - id: trailing-whitespace
     - id: requirements-txt-fixer
+
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  # Ruff version.
-  rev: v0.5.3
+  rev: v0.17.6
   hooks:
-    # Run the linter.
-    - id: ruff
-      args: [ --fix ]
-    # Run the formatter.
+    - id: ruff-check
+      args: [--fix]
     - id: ruff-format
+
 - repo: https://github.com/pre-commit/pygrep-hooks
   rev: v1.10.0
   hooks:
     - id: python-check-mock-methods
     - id: python-use-type-annotations
     - id: python-check-blanket-noqa
-    - id: python-use-type-annotations
     - id: text-unicode-replacement-char

@@ -2,10 +2,10 @@
 SHELL := /bin/bash
 
 pypi: dist
-	twine upload --repository pypi dist/*
+	uv publish dist/*
 
 dist: clean
-	python3 -m build 
+	uv build
 
 clean:
 	rm -rf dist

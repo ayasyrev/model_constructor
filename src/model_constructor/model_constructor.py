@@ -2,8 +2,7 @@ from collections import OrderedDict
 from functools import partial
 from typing import Any, Callable, Dict, List, Optional, Union
 
-from pydantic import field_validator
-from pydantic_core.core_schema import ValidationInfo
+from pydantic import ValidationInfo, field_validator
 from torch import nn
 
 from .blocks import BasicBlock, BottleneckBlock
@@ -26,8 +25,6 @@ __all__ = [
     "McResNet50",
 ]
 
-
-MakeModule = Callable[["ModelCfg"], nn.Module]
 
 DEFAULT_SE_SA = {
     "se": SEModule,
@@ -111,6 +108,9 @@ class ModelCfg(Cfg, arbitrary_types_allowed=True, extra="forbid"):
             f"  body sizes {self.block_sizes}\n"
             f"  layers: {self.layers}"
         )
+
+
+MakeModule = Callable[[ModelCfg], nn.Module]
 
 
 def make_stem(cfg: ModelCfg) -> nn.Sequential:
