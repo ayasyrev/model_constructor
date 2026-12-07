@@ -2,9 +2,24 @@
 
 ## How to get started
 
-Before anything else, please install the git hooks that run automatic scripts during each commit and merge to strip the notebooks of superfluous metadata (and avoid merge conflicts). After cloning the repository, run the following command inside it:
+From the repository root, install the locked environment and enable the Git hooks.
+The notebook hook strips superfluous metadata to help avoid merge conflicts.
+
+```bash
+uv sync --locked
+uv run --locked pre-commit install
 ```
-nbdev_install_git_hooks
+
+The hooks require Python 3.9 or newer. If your project environment uses Python
+3.8, install the hooks from a separate tool environment with
+`uvx --python 3.11 pre-commit install`.
+
+Run the tests, lint checks and package build with uv.
+
+```bash
+uv run --locked pytest
+uv run --locked ruff check src tests
+uv build
 ```
 
 ## Did you find a bug?

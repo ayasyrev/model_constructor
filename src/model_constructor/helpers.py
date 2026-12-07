@@ -98,7 +98,7 @@ class Cfg(BaseModel):
     def __repr_args__(self) -> List[Tuple[str, str]]:
         return [
             (field, str_value)
-            for field in self.model_fields
+            for field in type(self).model_fields
             if (str_value := self._get_str_value(field))
         ]
 
@@ -123,7 +123,7 @@ class Cfg(BaseModel):
         # return "\n".join(self.__repr_changed_fields__())
         return {
             field: self._get_str_value(field)
-            for field, value in self.model_fields.items()
+            for field, value in type(self).model_fields.items()
             if getattr(self, field) != value.default
         }
 
@@ -150,9 +150,8 @@ class Cfg(BaseModel):
             print("Changed fields:")
             for field in self.changed_fields:
                 if show_default:
-                    default_value = (
-                        f"{separator}{self._get_str(self.model_fields[field].default)}"
-                    )
+                    default = type(self).model_fields[field].default
+                    default_value = f"{separator}{self._get_str(default)}"
                 print(f"{field}: {self._get_str_value(field)}{default_value}")
         else:
             print("Nothing changed")
