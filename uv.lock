@@ -2175,6 +2175,7 @@ wheels = [
 
 [[package]]
 name = "model-constructor"
+version = "0.5.0.dev1"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "1.24.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.9'" },
@@ -2243,19 +2244,18 @@ requires-dist = [
     { name = "coverage", extras = ["toml"], marker = "extra == 'dev'" },
     { name = "flake8", marker = "extra == 'dev'" },
     { name = "isort", marker = "extra == 'dev'" },
+    { name = "model-constructor", extras = ["test"], marker = "extra == 'dev'" },
     { name = "mypy", marker = "extra == 'dev'" },
     { name = "nbmetaclean", marker = "extra == 'dev'" },
     { name = "numpy", specifier = ">=1.24" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=3.2" },
     { name = "pydantic", specifier = ">=2,<3" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
-    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5" },
     { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=5" },
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "torch", specifier = ">=2" },
 ]
-provides-extras = ["dev", "test"]
+provides-extras = ["test", "dev"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "model-constructor", extras = ["dev"] }]

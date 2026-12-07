@@ -1,1 +1,3 @@
-__version__ = "0.5.0_dev"
+from importlib.metadata import version
+
+__version__ = version("model_constructor")

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "model_constructor"
-dynamic = ["version"]
+version = "0.5.0.dev1"
 description = "PyTorch models constructor."
 readme = "README.md"
 license = "Apache-2.0"
@@ -48,9 +48,6 @@ dev = ["model_constructor[dev]"]
 [tool.uv]
 # PyTorch 2.5 declares Python 3.8 support but ships no cp38 wheels.
 constraint-dependencies = ["torch<2.5; python_version == '3.8'"]
-
-[tool.hatch.version]
-path = "src/model_constructor/version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/model_constructor"]
